@@ -31,7 +31,36 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+**Security First Requirements**:
+- [ ] Credential storage plan uses secure file permissions (chmod 600)
+- [ ] No sensitive data logging in design
+- [ ] Multi-layer validation strategy defined
+- [ ] User confirmation required for all trading operations
+- [ ] Read-only default for ambiguous permissions
+- [ ] Test/live mode credential isolation verified
+
+**Reliability & Resilience Requirements**:
+- [ ] Graceful degradation strategy for external service failures
+- [ ] Exponential backoff retry logic planned
+- [ ] Clear error messages with actionable suggestions
+- [ ] Token refresh handling (live mode) and expiry warnings (test mode)
+- [ ] No data loss scenarios identified and mitigated
+
+**Simplicity & Maintainability Requirements**:
+- [ ] Single-user, local-only architecture confirmed
+- [ ] Existing library usage (saxo_openapi) over custom implementations
+- [ ] Each MCP tool has single, clear responsibility
+- [ ] Test/live mode separation clearly defined
+- [ ] Configuration-driven environment handling
+- [ ] Cyclomatic complexity limit (10) design consideration
+
+**User Experience Requirements**:
+- [ ] Natural language interaction design confirmed
+- [ ] Performance targets defined (2s live, 20s test mode)
+- [ ] Error message strategy provides clear solutions
+- [ ] Mode switching without code changes
+- [ ] Test mode data delay indicators planned
+- [ ] Setup time targets achievable (30min/5min)
 
 ## Project Structure
 
