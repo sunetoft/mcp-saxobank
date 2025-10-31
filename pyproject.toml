@@ -28,7 +28,7 @@ classifiers = [
 # Core dependencies
 dependencies = [
     "mcp>=1.0.0",
-    "saxo_openapi>=1.4.0",
+    "saxo_openapi>=0.6.0",
     "python-dotenv>=1.0.0",
     "cryptography>=41.0.0",
     "pydantic>=2.0.0",
