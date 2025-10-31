@@ -44,12 +44,12 @@ description: "Task list template for feature implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 Create config/mode_manager.py with OperatingMode enum and mode detection logic
-- [ ] T009 Create config/config_loader.py for JSON configuration file handling
-- [ ] T010 Create auth/test_token_manager.py for 24-hour token management with expiry tracking
-- [ ] T011 Create auth/oauth_manager.py for OAuth 2.0 flow and automatic token refresh
-- [ ] T012 Create auth/auth_factory.py to return appropriate auth manager based on mode
-- [ ] T013 Create auth/token_store.py for secure token persistence with encryption (live mode)
+- [x] T008 Create config/mode_manager.py with OperatingMode enum and mode detection logic
+- [x] T009 Create config/config_loader.py for JSON configuration file handling
+- [x] T010 Create auth/test_token_manager.py for 24-hour token management with expiry tracking
+- [x] T011 Create auth/oauth_manager.py for OAuth 2.0 flow and automatic token refresh
+- [x] T012 Create auth/auth_factory.py to return appropriate auth manager based on mode
+- [x] T013 Create auth/token_store.py for secure token persistence with encryption (live mode)
 - [ ] T014 Create formatters/response_formatter.py for mode-aware response formatting
 - [ ] T015 Create tools/base_tool.py abstract base class with mode awareness and error handling
 - [ ] T016 Create client/saxo_client.py wrapper around saxo_openapi with retry logic and rate limiting
