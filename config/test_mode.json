@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "mode": "test",
+  "environment": "sim",
+  "description": "Test mode configuration for Saxo Bank MCP Server",
+  
+  "test_mode": {
+    "access_token": "${SAXO_ACCESS_TOKEN}",
+    "base_url": "https://gateway.saxobank.com/sim/openapi",
+    "token_expiry_hours": 24,
+    "data_delay_minutes": 15,
+    "show_delay_warnings": true
+  },
+  
+  "api_client": {
+    "timeout": 30,
+    "max_retries": 3,
+    "retry_delay": 1.0,
+    "rate_limit": {
+      "requests_per_second": 10,
+      "burst_capacity": 20
+    }
+  },
+  
+  "ui_settings": {
+    "mode_indicator": "🧪 TEST MODE",
+    "delayed_data_warning": "⚠️ Data delayed 15-20 minutes in test mode",
+    "show_test_warnings": true,
+    "response_format": "detailed"
+  },
+  
+  "logging": {
+    "level": "INFO",
+    "enable_file_logging": false,
+    "log_sensitive_data": false,
+    "log_api_calls": true
+  },
+  
+  "security": {
+    "validate_ssl": true,
+    "store_tokens": false,
+    "audit_logging": true,
+    "sensitive_data_masking": true
+  },
+  
+  "performance": {
+    "connection_pool_size": 5,
+    "request_timeout": 20,
+    "response_timeout": 25
+  }
+}

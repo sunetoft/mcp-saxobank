@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "mode": "live",
+  "environment": "live",
+  "description": "Live mode configuration for Saxo Bank MCP Server",
+  
+  "live_mode": {
+    "client_id": "${SAXO_APP_KEY}",
+    "client_secret": "${SAXO_APP_SECRET}",
+    "base_url": "https://gateway.saxobank.com/openapi",
+    "redirect_uri": "http://localhost:8080/callback",
+    "scopes": ["openapi", "trade"],
+    "token_storage_path": "${HOME}/.saxo_mcp/tokens"
+  },
+  
+  "api_client": {
+    "timeout": 10,
+    "max_retries": 5,
+    "retry_delay": 0.5,
+    "rate_limit": {
+      "requests_per_second": 50,
+      "burst_capacity": 100
+    }
+  },
+  
+  "ui_settings": {
+    "mode_indicator": "🔴 LIVE MODE",
+    "show_live_warnings": true,
+    "confirmation_required": true,
+    "response_format": "detailed"
+  },
+  
+  "logging": {
+    "level": "WARNING",
+    "enable_file_logging": true,
+    "log_file": "${HOME}/.saxo_mcp/logs/saxo_mcp.log",
+    "log_sensitive_data": false,
+    "log_api_calls": false,
+    "audit_log": "${HOME}/.saxo_mcp/audit/audit.log"
+  },
+  
+  "security": {
+    "validate_ssl": true,
+    "store_tokens": true,
+    "token_encryption": true,
+    "audit_logging": true,
+    "sensitive_data_masking": true,
+    "file_permissions": "600"
+  },
+  
+  "performance": {
+    "connection_pool_size": 10,
+    "request_timeout": 5,
+    "response_timeout": 8,
+    "enable_compression": true
+  },
+  
+  "trading": {
+    "require_confirmation": true,
+    "max_order_size": 10000,
+    "position_size_limits": true,
+    "risk_checks": true
+  }
+}

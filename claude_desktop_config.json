@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "saxo-trading": {
+      "command": "python",
+      "args": [
+        "-m",
+        "src.server"
+      ],
+      "cwd": "/home/sunetoft/projects/mcp_saxo",
+      "env": {
+        "PYTHONPATH": "/home/sunetoft/projects/mcp_saxo",
+        "SAXO_CONFIG_PATH": "/home/sunetoft/projects/mcp_saxo/config.json"
+      }
+    }
+  }
+}

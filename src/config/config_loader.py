@@ -259,7 +259,7 @@ class ConfigLoader:
         if "logging" not in self._config:
             self._config["logging"] = {}
 
-        logging_defaults = {
+        logging_defaults: dict[str, Any] = {
             "level": "INFO",
             "file": "~/.saxo/logs/saxo-mcp.log",
             "max_file_size_mb": 10,

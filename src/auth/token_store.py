@@ -55,12 +55,12 @@ class TokenStore:
 
         logger.info(f"Token store initialized: {self._token_file}")
 
-    def _get_encryption_key(self) -> bytes:
+    def _get_encryption_key(self) -> Fernet:
         """
-        Derive encryption key from machine identifier and user input.
+        Derive encryption key and return Fernet instance.
 
         Returns:
-            Encryption key bytes
+            Fernet encryption instance
 
         Raises:
             TokenStorageError: If key derivation fails
@@ -156,6 +156,7 @@ class TokenStore:
             return None
 
         try:
+            token_data: dict[str, Any]
             if self._encrypt_tokens:
                 # Read and decrypt token data
                 with open(self._token_file, 'rb') as f:

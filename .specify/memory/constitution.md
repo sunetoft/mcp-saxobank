@@ -1,4 +1,4 @@
-<!--
+xz½½z<!--
 Sync Impact Report:
 - Version change: N/A → 1.0.0 (Initial constitution)
 - Modified principles: N/A (New constitution)

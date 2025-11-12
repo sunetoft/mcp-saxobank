@@ -235,7 +235,7 @@ class ModeManager:
             return True
 
         # Test mode: check configuration preference
-        return self._config.get("security", {}).get("encrypt_tokens", False)
+        return bool(self._config.get("security", {}).get("encrypt_tokens", False))
 
     def get_cache_ttl_seconds(self, cache_type: str) -> int:
         """
@@ -266,7 +266,7 @@ class ModeManager:
             }
 
         cache_key = f"{cache_type}_ttl_seconds"
-        return cache_config.get(cache_key, defaults.get(cache_type, 300))
+        return int(cache_config.get(cache_key, defaults.get(cache_type, 300)))
 
     def __str__(self) -> str:
         """String representation of mode manager."""

@@ -10,10 +10,13 @@ import hashlib
 import logging
 import secrets
 from datetime import datetime, timedelta
-from typing import Any, Optional
+from typing import TYPE_CHECKING, Any, Optional
 from urllib.parse import urlencode
 
 import aiohttp
+
+if TYPE_CHECKING:
+    from .token_store import TokenStore
 
 logger = logging.getLogger(__name__)
 
@@ -36,7 +39,7 @@ class OAuthManager:
     and secure token storage for production trading operations.
     """
 
-    def __init__(self, config: dict[str, Any], token_store):
+    def __init__(self, config: dict[str, Any], token_store: "TokenStore"):
         """
         Initialize OAuth manager.
 
@@ -159,7 +162,7 @@ class OAuthManager:
                         error_text = await response.text()
                         raise OAuthError(f"Token exchange failed: {response.status} - {error_text}")
 
-                    token_response = await response.json()
+                    token_response: dict[str, Any] = await response.json()
 
         except aiohttp.ClientError as e:
             raise OAuthError(f"Network error during token exchange: {e}")
@@ -361,7 +364,7 @@ class OAuthManager:
         Returns:
             Dictionary with token status and timing
         """
-        info = {
+        info: dict[str, Any] = {
             "is_authenticated": self.is_authenticated(),
             "has_access_token": self._access_token is not None,
             "has_refresh_token": self._refresh_token is not None,

@@ -33,12 +33,13 @@ class TestTokenManager:
             config: Test mode configuration containing token details
         """
         self._config = config
-        self._access_token = config.get("access_token")
+        access_token = config.get("access_token")
+        if not access_token:
+            raise ValueError("Test mode requires 'access_token' in configuration")
+
+        self._access_token: str = access_token
         self._token_created_at = self._parse_datetime(config.get("token_created_at"))
         self._token_expires_at = self._parse_datetime(config.get("token_expires_at"))
-
-        if not self._access_token:
-            raise ValueError("Test mode requires 'access_token' in configuration")
 
         logger.info(f"Test token manager initialized, expires at {self._token_expires_at}")
 
@@ -95,6 +96,15 @@ class TestTokenManager:
             return True
 
         return datetime.now(self._token_expires_at.tzinfo) >= self._token_expires_at
+
+    def is_authenticated(self) -> bool:
+        """
+        Check if we have a valid (non-expired) authentication token.
+
+        Returns:
+            True if token is available and not expired
+        """
+        return self._access_token is not None and not self.is_expired()
 
     def is_expiring_soon(self, warning_hours: int = 2) -> bool:
         """

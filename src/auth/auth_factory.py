@@ -6,7 +6,7 @@ Creates appropriate authentication manager based on operating mode
 """
 
 import logging
-from typing import Any, Union
+from typing import Any, Optional, Union
 
 from .oauth_manager import OAuthManager
 from .test_token_manager import TestTokenManager
@@ -27,7 +27,7 @@ class AuthFactory:
     def create_auth_manager(
         mode: str,
         config: dict[str, Any],
-        token_store: TokenStore = None
+        token_store: Optional[TokenStore] = None
     ) -> Union[TestTokenManager, OAuthManager]:
         """
         Create authentication manager for specified mode.
@@ -83,7 +83,7 @@ class AuthFactory:
     @staticmethod
     def _create_live_auth_manager(
         config: dict[str, Any],
-        token_store: TokenStore = None
+        token_store: Optional[TokenStore] = None
     ) -> OAuthManager:
         """
         Create live mode authentication manager.
